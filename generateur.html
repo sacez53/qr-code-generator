@@ -57,10 +57,10 @@
         <canvas id="preview" width="1000" height="1000" role="img" hidden></canvas>
         <p class="empty" id="empty" hidden></p>
       </div>
-    </div>
-    <div class="stage-foot">
-      <span class="badge scan-badge" id="scan-badge" role="status" hidden></span>
-      <p class="status" id="status" role="status"></p>
+      <div class="stage-foot" id="stage-foot">
+        <span class="badge scan-badge" id="scan-badge" role="status" hidden></span>
+        <p class="status" id="status" role="status"></p>
+      </div>
     </div>
   </main>
 
@@ -140,7 +140,7 @@
         <div class="stack" data-type="whatsapp" hidden>
           <label class="fieldset"><span class="fieldset-legend">Numéro WhatsApp</span>
             <input class="input" type="tel" data-field="waTo" placeholder="+33 6 12 34 56 78" /></label>
-          <p class="hint">Un numéro commençant par 0 est traité comme un numéro français.</p>
+          <p class="hint">Un numéro commençant par 0 est traité comme un numéro français</p>
           <label class="fieldset"><span class="fieldset-legend">Message prérempli</span>
             <textarea class="textarea" data-field="waBody" rows="3"></textarea></label>
         </div>
@@ -351,7 +351,7 @@
 
     <section class="group keep-title with-rule" id="install" data-tab="export" hidden>
       <h2>Installer l'application</h2>
-      <div class="alert alert-info alert-soft" role="note">Dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</div>
+      <div class="alert alert-info alert-soft" role="note">Dans Safari, touchez Partager, puis « Sur l'écran d'accueil »</div>
     </section>
 
     <button class="btn btn-ghost reset" type="button" id="reset" data-tab="export">Réinitialiser</button>
@@ -386,7 +386,7 @@
   <dialog class="modal modal-bottom sm:modal-middle" id="reset-dialog" aria-labelledby="reset-title">
     <div class="modal-box">
       <h3 id="reset-title">Réinitialiser le QR code ?</h3>
-      <p>Le contenu, les formes, les couleurs, le cadre et le logo reviennent aux réglages de départ.</p>
+      <p>Le contenu, les formes, les couleurs, le cadre et le logo reviennent aux réglages de départ</p>
       <div class="modal-action">
         <form method="dialog"><button class="btn btn-outline">Annuler</button></form>
         <button class="btn btn-error" type="button" id="reset-confirm">Réinitialiser</button>

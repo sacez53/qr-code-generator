@@ -22,9 +22,7 @@
   for (let r = 0; r < count; r++) {
     for (let c = 0; c < count; c++) {
       if (generator.isDark(r, c) && !inFinder(r, c)) {
-        // Chaque point a sa profondeur : il flotte plus ou moins quand la carte penche.
-        const depth = 0.35 + ((r * 7 + c * 13) % 11) / 16;
-        modules.push({ x: c + QUIET + 0.5, y: r + QUIET + 0.5, order: (r + c) / (2 * count), depth });
+        modules.push({ x: c + QUIET + 0.5, y: r + QUIET + 0.5, order: (r + c) / (2 * count) });
       }
     }
   }
@@ -33,7 +31,6 @@
   let startedAt = 0;
   let frame = 0;
   let pointer = { x: 0, y: 0, power: 0, target: 0 };
-  let drift = { x: 0, y: 0 };
   const ripples = [];
 
   const easeOut = (t) => 1 - (1 - t) ** 3;
@@ -98,8 +95,8 @@
       const shape = squareness(m, now);
       const side = unit * grown * (1 - 0.26 * shape);
       const radius = side * (0.28 + 0.22 * shape);
-      const x = (m.x + drift.x * m.depth) * unit - side / 2;
-      const y = (m.y + drift.y * m.depth) * unit - side / 2;
+      const x = m.x * unit - side / 2;
+      const y = m.y * unit - side / 2;
       ctx.moveTo(x + radius, y);
       ctx.roundRect(x, y, side, side, radius);
     }
@@ -202,8 +199,7 @@
 
   const card = canvas.parentElement;
   const hint = document.getElementById("motion-hint");
-  const MAX_TILT = 20;
-  const title = document.querySelector(".home-text");
+  const MAX_TILT = 14;
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   let tiltFrame = 0;
   let neutral = null;
@@ -225,14 +221,8 @@
     card.style.setProperty("--gx", `${(50 + x * 45).toFixed(1)}%`);
     card.style.setProperty("--gy", `${(50 + y * 45).toFixed(1)}%`);
     card.style.setProperty("--glare", strength.toFixed(3));
-    card.style.setProperty("--shx", `${(-x * 40).toFixed(1)}px`);
-    card.style.setProperty("--shy", `${(26 - y * 30).toFixed(1)}px`);
-    card.style.setProperty("--lift", `${(strength * 1.04 + (1 - strength)).toFixed(3)}`);
-    // Le texte part dans l'autre sens : effet de profondeur.
-    title.style.setProperty("--px", `${(-x * 16).toFixed(1)}px`);
-    title.style.setProperty("--py", `${(-y * 12).toFixed(1)}px`);
-    // Les points glissent légèrement, sans gêner la lecture.
-    drift = { x: x * 0.22, y: y * 0.22 };
+    card.style.setProperty("--shx", `${(-x * 24).toFixed(1)}px`);
+    card.style.setProperty("--shy", `${(24 - y * 16).toFixed(1)}px`);
     // Les points s'arrondissent du côté vers lequel on penche.
     pointer.x = total / 2 + x * total * 0.45;
     pointer.y = total / 2 + y * total * 0.45;
@@ -331,7 +321,6 @@
   enter.addEventListener("click", () => {
     tilt.x = tilt.tx = tilt.y = tilt.ty = 0;
     applyTilt();
-    drift = { x: 0, y: 0 };
     pointer.power = pointer.target = 0;
   }, { capture: true });
 

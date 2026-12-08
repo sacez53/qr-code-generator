@@ -280,17 +280,17 @@
   }
 
   const EMPTY_MESSAGES = {
-    url: "Saisissez une adresse pour créer le QR code.",
-    text: "Saisissez un texte pour créer le QR code.",
-    wifi: "Saisissez le nom du réseau pour créer le QR code.",
-    email: "Saisissez un destinataire pour créer le QR code.",
-    tel: "Saisissez un numéro pour créer le QR code.",
-    contact: "Saisissez un nom, un téléphone ou un e-mail pour créer le QR code.",
-    sms: "Saisissez un numéro pour créer le QR code.",
-    whatsapp: "Saisissez un numéro WhatsApp pour créer le QR code.",
-    event: "Saisissez un titre et une date de début pour créer le QR code.",
-    place: "Saisissez une adresse ou utilisez votre position.",
-    social: "Saisissez un nom d'utilisateur pour créer le QR code.",
+    url: "Saisissez une adresse pour créer le QR code",
+    text: "Saisissez un texte pour créer le QR code",
+    wifi: "Saisissez le nom du réseau pour créer le QR code",
+    email: "Saisissez un destinataire pour créer le QR code",
+    tel: "Saisissez un numéro pour créer le QR code",
+    contact: "Saisissez un nom, un téléphone ou un e-mail pour créer le QR code",
+    sms: "Saisissez un numéro pour créer le QR code",
+    whatsapp: "Saisissez un numéro WhatsApp pour créer le QR code",
+    event: "Saisissez un titre et une date de début pour créer le QR code",
+    place: "Saisissez une adresse ou utilisez votre position",
+    social: "Saisissez un nom d'utilisateur pour créer le QR code",
   };
 
   /* Options de la bibliothèque */
@@ -398,19 +398,19 @@
   }
 
   function scanWarning() {
-    if (state.transparent) return "Fond transparent : posez ce QR code sur un support clair.";
+    if (state.transparent) return "Fond transparent : posez ce QR code sur un support clair";
     const colors = [state.fg];
     if (state.gradient) colors.push(state.fg2);
     if (!state.linked) colors.push(state.cornerColor, state.cornerDotColor);
     if (colors.some((c) => contrast(c, state.bg) < 3)) {
-      return "Contraste trop faible : ce QR code risque de ne pas être lu.";
+      return "Contraste trop faible : ce QR code risque de ne pas être lu";
     }
     if (colors.some((c) => luminance(c) > luminance(state.bg))) {
-      return "Couleurs inversées : certains lecteurs ne liront pas ce QR code.";
+      return "Couleurs inversées : certains lecteurs ne liront pas ce QR code";
     }
     if (state.frame !== "none" && !state.frameLinked && state.frame !== "outline"
       && contrast(state.frameColor, state.frameTextColor) < 3) {
-      return "Texte du cadre peu lisible : augmentez le contraste.";
+      return "Texte du cadre peu lisible : augmentez le contraste";
     }
     return "";
   }
@@ -655,8 +655,8 @@
     if (token !== scanToken) return;
     setBadge(result);
     if (!scanWarning()) {
-      if (result === "fail") setStatus("Illisible : augmentez le contraste, réduisez le logo ou simplifiez les formes.", "error");
-      if (result === "hard") setStatus("Lecture difficile : imprimez-le assez grand et gardez un bon contraste.");
+      if (result === "fail") setStatus("Illisible : augmentez le contraste, réduisez le logo ou simplifiez les formes", "error");
+      if (result === "hard") setStatus("Lecture difficile : imprimez-le assez grand et gardez un bon contraste");
     }
   }
 
@@ -672,6 +672,13 @@
     scanToken += 1;
     setBadge("");
   }
+
+  // La place du badge et du message est retirée de celle du QR code.
+  const stageFoot = $("#stage-foot");
+  new ResizeObserver(() => {
+    const visible = getComputedStyle(stageFoot).display !== "none";
+    el.sticker.style.setProperty("--foot-space", visible ? `${stageFoot.offsetHeight + 12}px` : "0px");
+  }).observe(stageFoot);
 
   /* Rendu */
 
@@ -703,7 +710,7 @@
     el.sticker.classList.remove("has-frame");
     el.empty.hidden = false;
     el.empty.textContent = message;
-    setStatus(isError ? "QR code non généré." : "", "error");
+    setStatus(isError ? "QR code non généré" : "", "error");
     cancelScan();
     setReady(false);
   }
@@ -738,7 +745,7 @@
       scheduleScan();
       // Petit rebond quand un réglage visuel change.
       if (popNext && !reduceMotion()) {
-        el.sticker.animate([{ transform: "scale(.95)" }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.34, 1.56, .64, 1)" });
+        el.sticker.animate([{ transform: "scale(.97)" }, { transform: "none" }], { duration: 240, easing: EASE });
       }
       popNext = false;
     } catch (error) {
@@ -1119,10 +1126,10 @@
       el.download.prepend(spinner);
       try {
         const blob = await exportBlob(state.format, state.size);
-        if (scanState === "fail") toast("Attention : ce QR code semble illisible.", "warning");
+        if (scanState === "fail") toast("Attention : ce QR code semble illisible", "warning");
         const outcome = await saveBlob(blob, `qrcode.${state.format === "jpeg" ? "jpg" : state.format}`);
-        if (outcome === "downloaded") flash("QR code téléchargé.");
-        if (outcome === "shared") flash("QR code partagé.");
+        if (outcome === "downloaded") flash("QR code téléchargé");
+        if (outcome === "shared") flash("QR code partagé");
       } catch {
         flash("Téléchargement impossible. Essayez un autre format.", "error");
       } finally {
@@ -1139,7 +1146,7 @@
         try {
           const blob = await exportBlob("png", 1024);
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-          flash("Image copiée.");
+          flash("Image copiée");
         } catch {
           flash("Copie refusée par le navigateur. Utilisez le téléchargement.", "error");
         }
@@ -1151,7 +1158,7 @@
     $("#reset-confirm").addEventListener("click", () => {
       resetDialog.close();
       popNext = true;
-      toast("Réglages réinitialisés.");
+      toast("Réglages réinitialisés");
       state = clone(DEFAULTS);
       $$("[data-field]").forEach((input) => {
         const name = input.dataset.field;
@@ -1191,7 +1198,7 @@
         $('[data-field="socialNet"]').value = "instagram";
         popNext = true;
         schedule();
-        toast(`Modèle « ${template.name} » appliqué.`);
+        toast(`Modèle « ${template.name} » appliqué`);
         if (!f("socialUser")) $('[data-field="socialUser"]').focus();
       });
       return button;
@@ -1240,16 +1247,16 @@
     $('[data-key="printSize"]').max = String(info.maxWidth);
     const where = info.distance >= 100 ? `${info.distance / 100} m` : `${info.distance} cm`;
     $("#print-advice").textContent = info.needed > info.maxWidth
-      ? `Pour un scan à ${where}, prévoyez au moins ${cm(info.needed)} de large : c'est plus grand qu'une page A4, imprimez sur un format plus grand.`
-      : `Pour un scan à ${where}, prévoyez au moins ${cm(info.needed)} de large.`;
+      ? `Pour un scan à ${where}, prévoyez au moins ${cm(info.needed)} de large : c'est plus grand qu'une page A4, imprimez sur un format plus grand`
+      : `Pour un scan à ${where}, prévoyez au moins ${cm(info.needed)} de large`;
     const warning = $("#print-warning");
     warning.hidden = info.width >= info.needed;
-    warning.textContent = `À ${cm(info.width)}, ce QR code risque de ne pas être lu à ${where}.`;
+    warning.textContent = `À ${cm(info.width)}, ce QR code risque de ne pas être lu à ${where}`;
     const { cols, rows } = QRPrint.grid(info.width, info.height, state.printLayout);
     const size = `${cm(info.width)} × ${cm(info.height)}`;
     $("#print-summary").textContent = state.printLayout === "sheet"
-      ? `${cols * rows} étiquette${cols * rows > 1 ? "s" : ""} de ${size} par page A4 (${cols} × ${rows}).`
-      : `Un QR code de ${size}, centré sur une page A4.`;
+      ? `${cols * rows} étiquette${cols * rows > 1 ? "s" : ""} de ${size} par page A4 (${cols} × ${rows})`
+      : `Un QR code de ${size}, centré sur une page A4`;
   }
 
   function bindPrint() {
@@ -1273,7 +1280,7 @@
           layout: state.printLayout, cuts: state.printCuts,
         });
         const outcome = await saveBlob(pdf, "qrcode.pdf");
-        if (outcome !== "cancelled") toast("PDF créé.");
+        if (outcome !== "cancelled") toast("PDF créé");
       } catch {
         toast("Création du PDF impossible. Réduisez la taille.", "error");
       } finally {
@@ -1430,7 +1437,7 @@
         }
 
         if (cancelled) {
-          ui.result.textContent = "Création annulée.";
+          ui.result.textContent = "Création annulée";
         } else if (!zipFiles.length) {
           ui.result.textContent = "Aucun QR code créé. Vérifiez que les contenus ne sont pas trop longs.";
         } else {

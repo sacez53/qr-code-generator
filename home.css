@@ -68,13 +68,12 @@ body {
 .home-qr canvas { display: block; width: 100%; height: 100%; }
 
 /* Relief de la carte : inclinaison, reflet et ombre */
-.home-qr { position: relative; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--lift, 1)); }
+.home-qr { position: relative; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
-.home-text h1, .home-text p { translate: var(--px, 0px) var(--py, 0px); }
 
 .home-qr.is-tilting {
   will-change: transform;
-  box-shadow: var(--shx, 0px) var(--shy, 26px) 70px rgb(5 8 40 / .5);
+  box-shadow: var(--shx, 0px) var(--shy, 24px) 56px rgb(5 8 40 / .4);
 }
 
 .home-qr::after {
@@ -102,21 +101,14 @@ body {
   font-size: 12px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .motion-hint { animation: hint-pulse 2.4s ease-in-out 1.2s infinite; }
-
-  @keyframes hint-pulse {
-    50% { scale: 1.06; }
-  }
-}
 
 h1 {
   max-width: none;
   margin: 0;
   font-size: clamp(48px, 6.4vw, 112px);
-  font-weight: 800;
-  line-height: .96;
-  letter-spacing: -.045em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
@@ -135,7 +127,7 @@ p {
   padding-inline: 40px;
   border: 0;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .enter:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
@@ -171,7 +163,7 @@ p {
 
   h1 { max-width: none; font-size: clamp(40px, 13.4vw, 92px); }
 
-  p { margin: 14px 0 20px; font-size: clamp(16px, 2.6vw, 20px); }
+  p { margin: 16px 0 20px; font-size: clamp(16px, 2.6vw, 20px); }
 
   .enter { width: 100%; margin-top: auto; }
 }
@@ -183,7 +175,7 @@ p {
 
   h1 { font-size: 36px; }
 
-  p { margin: 8px 0 14px; font-size: 15px; line-height: 1.35; }
+  p { margin: 8px 0 16px; font-size: 15px; line-height: 1.4; }
 
   .enter { height: 52px; }
 }
@@ -201,7 +193,7 @@ p {
 
   h1 { max-width: none; font-size: clamp(28px, min(11dvh, 5.6vw), 52px); }
 
-  p { margin: 8px 0 14px; font-size: 15px; line-height: 1.35; }
+  p { margin: 8px 0 16px; font-size: 15px; line-height: 1.4; }
 
   .enter { height: 48px; min-width: 180px; font-size: 18px; }
 }
@@ -221,6 +213,6 @@ p {
   .home-text > :nth-child(3) { animation-delay: .2s; }
 
   @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(12px); }
   }
 }
